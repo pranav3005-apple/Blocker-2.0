@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forensic Shield • Professional USB Protection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.4);
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.4);
+            --dark: #0f172a;
+            --darker: #020617;
+            --dark-card: rgba(15, 23, 42, 0.9);
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-dark: #334155;
+            --border: #1e293b;
+            --border-glow: rgba(59, 130, 246, 0.3);
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #1e1b4b 100%);
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            animation: gridFlow 20s linear infinite;
+        }
+        
+        @keyframes gridFlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(20px, 20px) rotate(0.5deg); }
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 50px 30px;
+            background: var(--dark-card);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            animation: cyberShine 4s infinite;
+        }
+        
+        @keyframes cyberShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--success) 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px var(--primary-glow);
+        }
+        
+        .header p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .status-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+        }
+        
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--primary-glow);
+            border-color: var(--primary);
+        }
+        
+        .status-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .status-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-dot.active {
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success-glow);
+        }
+        
+        .status-dot.ready {
+            background: var(--warning);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+        }
+        
+        /* Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--success), #8b5cf6);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px var(--primary-glow);
+            border-color: var(--border-glow);
+        }
+        
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Device Status */
+        .device-hero {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .device-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .device-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+        
+        .protection-badge {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px var(--success-glow);
+        }
+        
+        .device-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--light);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .device-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat-item {
+            background: var(--glass-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--light);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Protection Grid */
+        .protection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .protection-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .protection-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .protection-item:hover::before {
+            left: 100%;
+        }
+        
+        .protection-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateX(5px);
+            border-color: var(--primary);
+        }
+        
+        .protection-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .protection-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .protection-value.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+            box-shadow: 0 0 10px var(--success-glow);
+        }
+        
+        .protection-value.blocked {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            box-shadow: 0 0 10px var(--danger-glow);
+        }
+        
+        .protection-value.ready {
+            background: rgba(100, 116, 139, 0.2);
+            color: var(--gray);
+            border: 1px solid var(--gray);
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            box-shadow: 0 4px 15px var(--success-glow);
+        }
+        
+        .btn-success:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--success-glow);
+        }
+        
+        .btn-glass {
+            background: var(--glass-bg);
+            color: var(--light);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+        }
+        
+        .btn-glass:hover:not(:disabled) {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px var(--danger-glow);
+        }
+        
+        .btn-danger:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--danger-glow);
+        }
+        
+        /* Terminal */
+        .terminal-container {
+            position: relative;
+        }
+        
+        .terminal-header {
+            position: absolute;
+            top: -12px;
+            left: 25px;
+            background: var(--dark);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .terminal {
+            background: #0a0a0f;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 40px 25px 25px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            position: relative;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .log-entry {
+            margin: 10px 0;
+            padding: 14px;
+            border-left: 3px solid var(--primary);
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+            border-radius: 0 10px 10px 0;
+            animation: logSlide 0.4s ease-out;
+            position: relative;
+        }
+        
+        .log-entry::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        @keyframes logSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .timestamp {
+            color: var(--success);
+            font-weight: 600;
+            margin-right: 12px;
+        }
+        
+        /* Connection Status */
+        .connection-status {
+            text-align: center;
+            margin-top: 30px;
+            padding: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            backdrop-filter: blur(20px);
+        }
+        
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--glass-bg);
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .status-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .device-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .device-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+            
+            .live-indicator {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Scrollbar */
+        .terminal::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .terminal::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        .terminal::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .terminal::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 22px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideInRight 0.4s ease-out;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .notification.success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+        
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+        
+        .notification.info {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛡️ Forensic Shield</h1>
+            <p>Professional USB Write Protection & Forensic Analysis</p>
+            <div class="status-grid">
+                <div class="status-card">
+                    <div class="status-label">SYSTEM STATUS</div>
+                    <div class="status-value">
+                        <span class="status-dot active"></span>
+                        <span id="systemStatus">OPERATIONAL</span>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">PROTECTION LEVEL</div>
+                    <div class="status-value">
+                        <span class="status-dot" id="protectionDot"></span>
+                        <span id="protectionStatus">MAXIMUM</span>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">THREAT DEFENSE</div>
+                    <div class="status-value">
+                        <span class="status-dot active"></span>
+                        <span id="threatStatus">ACTIVE</span>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <div class="status-label">FORENSIC READY</div>
+                    <div class="status-value">
+                        <span class="status-dot active"></span>
+                        <span id="forensicStatus">CERTIFIED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard">
+            <!-- Storage Device Status -->
+            <div class="card">
+                <h2>💾 Storage Device Analysis</h2>
+                <div id="deviceStatus">
+                    <div class="device-hero">
+                        <div class="device-header">
+                            <span class="device-name">NO DEVICE CONNECTED</span>
+                            <span class="protection-badge">READY</span>
+                        </div>
+                        <p>Connect USB storage for forensic analysis and protection</p>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Stats Grid -->
+                <div class="device-stats" id="deviceStats" style="display: none;">
+                    <div class="stat-item">
+                        <div class="stat-value" id="userFiles">0</div>
+                        <div class="stat-label">FILES PROTECTED</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="folderCount">0</div>
+                        <div class="stat-label">FOLDERS SECURED</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="fileTypes">0</div>
+                        <div class="stat-label">FILE TYPES</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="driveCapacity">0 GB</div>
+                        <div class="stat-label">STORAGE CAPACITY</div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-success" onclick="loadRealUSBData()">
+                        <span>🔍</span> SCAN USB DEVICES
+                    </button>
+                    <button class="btn btn-glass" onclick="refreshData()">
+                        <span>🔄</span> REFRESH
+                    </button>
+                </div>
+            </div>
+
+            <!-- Protection Matrix -->
+            <div class="card">
+                <h2>🛡️ Protection Matrix</h2>
+                <div class="protection-grid">
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>📝</span> Write Operations
+                        </div>
+                        <div class="protection-value ready" id="writeProtection">LOCKED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>👁️</span> Read Access
+                        </div>
+                        <div class="protection-value ready" id="readAccess">ENABLED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>📄</span> File Creation
+                        </div>
+                        <div class="protection-value ready" id="fileCreate">BLOCKED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>📁</span> Folder Creation
+                        </div>
+                        <div class="protection-value ready" id="folderCreate">BLOCKED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>✏️</span> File Modification
+                        </div>
+                        <div class="protection-value ready" id="fileModify">BLOCKED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>🗑️</span> File Deletion
+                        </div>
+                        <div class="protection-value ready" id="fileDelete">BLOCKED</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>🔒</span> Data Integrity
+                        </div>
+                        <div class="protection-value ready" id="forensicIntegrity">PERFECT</div>
+                    </div>
+                    <div class="protection-item">
+                        <div class="protection-label">
+                            <span>⚖️</span> Forensic Ready
+                        </div>
+                        <div class="protection-value ready" id="evidenceAdmissible">CERTIFIED</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Operations -->
+        <div class="card terminal-container">
+            <div class="terminal-header">SECURITY OPERATIONS CENTER</div>
+            <h2>📡 Real-time Defense Monitor</h2>
+            
+            <div class="controls">
+                <button class="btn btn-primary" onclick="exportReport()">
+                    <span>📊</span> EXPORT REPORT
+                </button>
+                <button class="btn btn-glass" onclick="exportLogs()">
+                    <span>📋</span> SECURITY LOGS
+                </button>
+                <button class="btn btn-glass" onclick="clearLogs()">
+                    <span>🧹</span> CLEAR CONSOLE
+                </button>
+                <button class="btn btn-danger" onclick="simulateAttack()">
+                    <span>🎯</span> TEST DEFENSES
+                </button>
+            </div>
+            
+            <div class="terminal" id="liveLogs">
+                <div class="log-entry">
+                    <span class="timestamp">[BOOT]</span> Forensic Shield initialized - Maximum security protocols engaged
+                </div>
+                <div class="log-entry">
+                    <span class="timestamp">[SYSTEM]</span> Real-time monitoring active - Ready for storage device analysis
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="connection-status">
+            <div class="live-indicator">
+                <div class="status-dot active"></div>
+                <span>CONNECTION: <span id="connectionStatus">SECURE</span></span>
+                <span>|</span>
+                <span>LAST UPDATE: <span id="lastUpdate">--:--:--</span></span>
+                <span>|</span>
+                <span>THREATS NEUTRALIZED: <span id="threatsCount">0</span></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 4 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 3 + 3;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        let eventSource;
+        let lastUpdateTime = Date.now();
+
+        function updateDashboard() {
+            fetch('/api/protection_status')
+                .then(response => {
+                    if (!response.ok) throw new Error('Network error');
+                    return response.json();
+                })
+                .then(status => {
+                    updateProtectionMetrics(status);
+                    updateDeviceStatus();
+                    updateConnectionStatus(true);
+                })
+                .catch(error => {
+                    console.error('Dashboard update error:', error);
+                    updateConnectionStatus(false);
+                });
+        }
+
+        function updateProtectionMetrics(status) {
+            const metrics = {
+                'writeProtection': status.write_protection,
+                'readAccess': status.read_access,
+                'fileCreate': status.file_create,
+                'folderCreate': status.folder_create,
+                'fileModify': status.file_modify,
+                'fileDelete': status.file_delete,
+                'forensicIntegrity': status.forensic_integrity,
+                'evidenceAdmissible': status.evidence_admissible
+            };
+            
+            Object.keys(metrics).forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = metrics[id];
+                    element.className = 'protection-value';
+                    
+                    if (metrics[id] === 'BLOCKED' || metrics[id] === 'ACTIVE') {
+                        element.classList.add('blocked');
+                    } else if (metrics[id] === 'ENABLED' || metrics[id] === 'PERFECT' || metrics[id] === 'CERTIFIED') {
+                        element.classList.add('active');
+                    } else {
+                        element.classList.add('ready');
+                    }
+                }
+            });
+
+            // Update protection status
+            const protectionStatus = document.getElementById('protectionStatus');
+            const protectionDot = document.getElementById('protectionDot');
+            if (status.protection_active) {
+                protectionStatus.textContent = 'MAXIMUM';
+                protectionDot.className = 'status-dot active';
+            } else {
+                protectionStatus.textContent = 'STANDBY';
+                protectionDot.className = 'status-dot ready';
+            }
+        }
+
+        function updateDeviceStatus() {
+            fetch('/api/devices')
+                .then(response => response.json())
+                .then(devices => {
+                    const deviceStatus = document.getElementById('deviceStatus');
+                    const deviceStats = document.getElementById('deviceStats');
+                    
+                    if (devices && devices.length > 0) {
+                        const device = devices[0];
+                        deviceStatus.innerHTML = `
+                            <div class="device-hero">
+                                <div class="device-header">
+                                    <span class="device-name">${device.drive || device.device}</span>
+                                    <span class="protection-badge">${device.status || 'PROTECTED'}</span>
+                                </div>
+                                <div class="device-details">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Device Type:</span>
+                                        <span class="detail-value">${device.device_type}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">File System:</span>
+                                        <span class="detail-value">${device.fstype}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">File Types:</span>
+                                        <span class="detail-value">${device.file_types_count} types</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Connected:</span>
+                                        <span class="detail-value">${device.connected_at}</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger" onclick="disconnectUSB()">
+                                    <span>🔌</span> EJECT DEVICE
+                                </button>
+                            </div>
+                        `;
+                        
+                        // Show enhanced stats
+                        deviceStats.style.display = 'grid';
+                        document.getElementById('userFiles').textContent = device.file_count;
+                        document.getElementById('folderCount').textContent = device.folder_count;
+                        document.getElementById('fileTypes').textContent = device.file_types_count;
+                        document.getElementById('driveCapacity').textContent = device.total_size_gb + ' GB';
+                        
+                    } else {
+                        deviceStatus.innerHTML = `
+                            <div class="device-hero">
+                                <div class="device-header">
+                                    <span class="device-name">NO DEVICE CONNECTED</span>
+                                    <span class="protection-badge">READY</span>
+                                </div>
+                                <p>Connect USB storage for forensic analysis and protection</p>
+                            </div>
+                        `;
+                        deviceStats.style.display = 'none';
+                    }
+                });
+        }
+
+        function updateConnectionStatus(online) {
+            const connectionStatus = document.getElementById('connectionStatus');
+            const lastUpdate = document.getElementById('lastUpdate');
+            
+            if (online) {
+                connectionStatus.textContent = 'SECURE';
+                connectionStatus.style.color = 'var(--success)';
+                lastUpdate.textContent = new Date().toLocaleTimeString();
+                lastUpdateTime = Date.now();
+            } else {
+                connectionStatus.textContent = 'OFFLINE';
+                connectionStatus.style.color = 'var(--danger)';
+            }
+        }
+
+        function startLiveLogs() {
+            if (eventSource) {
+                eventSource.close();
+            }
+
+            eventSource = new EventSource('/api/live_logs');
+            
+            eventSource.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                updateLogsDisplay(data.logs);
+                updateConnectionStatus(true);
+            };
+
+            eventSource.onerror = function(event) {
+                console.log('SSE connection error');
+                updateConnectionStatus(false);
+                setTimeout(startLiveLogs, 5000);
+            };
+        }
+
+        function updateLogsDisplay(logs) {
+            const logsContainer = document.getElementById('liveLogs');
+            if (logs && logs.length > 0) {
+                const newContent = logs.map(log => 
+                    `<div class="log-entry">${log}</div>`
+                ).join('');
+                
+                if (logsContainer.innerHTML !== newContent) {
+                    logsContainer.innerHTML = newContent;
+                    logsContainer.scrollTop = logsContainer.scrollHeight;
+                }
+            }
+        }
+
+        // Control functions
+        function loadRealUSBData() {
+            showNotification('Scanning for USB storage devices...', 'info');
+            
+            fetch('/api/real_usb_data')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        showNotification(`USB device detected and protected`, 'success');
+                        updateDashboard();
+                    } else {
+                        showNotification(data.message || 'No USB devices detected', 'error');
+                    }
+                })
+                .catch(error => {
+                    showNotification('Error scanning for USB devices', 'error');
+                });
+        }
+
+        function refreshData() {
+            showNotification('Refreshing system data...', 'info');
+            updateDashboard();
+        }
+
+        function disconnectUSB() {
+            fetch('/api/disconnect_usb', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    showNotification('Storage device safely ejected', 'info');
+                    updateDashboard();
+                });
+        }
+
+        function exportReport() {
+            window.open('/api/export_report', '_blank');
+            showNotification('Generating comprehensive security report...', 'success');
+        }
+
+        function exportLogs() {
+            window.open('/api/export_logs', '_blank');
+            showNotification('Exporting security logs...', 'success');
+        }
+
+        function clearLogs() {
+            if (confirm('Clear security console?')) {
+                fetch('/api/clear_logs', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('liveLogs').innerHTML = 
+                            '<div class="log-entry"><span class="timestamp">[SYSTEM]</span> Security console cleared</div>';
+                        showNotification('Console cleared', 'info');
+                    });
+            }
+        }
+
+        function simulateAttack() {
+            fetch('/api/simulate_attack', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        showNotification('Defense systems tested successfully', 'success');
+                        updateDashboard();
+                    } else {
+                        showNotification('Connect storage device first', 'error');
+                    }
+                })
+                .catch(error => {
+                    showNotification('Connect storage device first', 'error');
+                });
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 4000);
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🛡️ Forensic Shield - Professional Mode Activated');
+            
+            createParticles();
+            updateDashboard();
+            startLiveLogs();
+            
+            // Continuous updates
+            setInterval(updateDashboard, 3000);
+            setInterval(() => {
+                fetch('/api/status')
+                    .then(r => r.json())
+                    .then(data => {
+                        document.getElementById('threatsCount').textContent = data.threats_blocked;
+                    });
+            }, 4000);
+        });
+
+        // Cleanup
+        window.addEventListener('beforeunload', function() {
+            if (eventSource) {
+                eventSource.close();
+            }
+        });
+    </script>
+</body>
+</html>
